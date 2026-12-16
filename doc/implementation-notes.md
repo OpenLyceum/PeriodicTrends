@@ -2,7 +2,11 @@
 
 ## Layout
 
-- **Trends** (1024 × 618 layout bounds): the table across the top left, 36 × 40 px cells with a
+Two screens live under `src/trends/` and `src/shielding/`, sharing `src/common/` and
+`src/preferences/` (`PeriodicTrendsPreferencesModel`, `PeriodicTrendsPreferencesNode`,
+`periodicTrendsQueryParameters`).
+
+- **Trends** (`src/trends/`, 1024 × 618 layout bounds): the table across the top left, 36 × 40 px cells with a
   16 px header row / column of group and period numbers. The empty slots of periods 1–3, groups
   3–12 hold the anchor element's card and the colour key (`PeriodicTableNode.spanBounds`). The
   graph sits below (560 × 300 px), the property panel and "Why?" panel in a 290 px right column.
@@ -71,6 +75,12 @@ The graph, the explanation and the atom rebuild their children on every relevant
 dispose the old nodes first, because they hold links to `ProfileColorProperty` fills. They depend
 on `localeProperty` as well as the model so the text follows a language switch.
 
+In `src/shielding/view/ShellAtomNode.ts`, each ring carries a `FireListener` tracked in
+`ringListeners` and disposed before every rebuild: `Node.dispose()` does not dispose input
+listeners, and live `FireListener`s stay linked to the display's pointer state.
+`tests/memory-leak.test.ts` verifies both that listener counts stay flat across rebuilds and that
+previous drawings' ring `FireListener`s are disposed.
+
 ## Colours
 
 Cell fills blend `heatLow` and `heatHigh` (`Color.interpolateRGBA`) at runtime; the cell text
@@ -83,7 +93,20 @@ lives outside `PeriodicTrendsColors.ts`.
 Visible explanations are RichText markup (`Z<sub>eff</sub>`); spoken text goes through
 `toPlainText` or uses separate a11y strings that say "effective nuclear charge". All templates
 use `StringUtils.fillIn` with `{{placeholders}}`. Element names are in the strings files keyed by
-symbol, so they translate.
+symbol, so they translate; `StringManager.getElementNames()` (`src/i18n/StringManager.ts`) maps
+`Object.entries(stringProperties.elements)` with typed `ReadOnlyProperty<string>` entries.
 `tableDescriptionProperty` derives both tables' accessible labels and the Trends play-area
 summary from their localized pattern and current endpoint element name. It observes extent,
 pattern and locale changes; these descriptions live for the whole screen.
+
+## Testing and runtime
+
+- **Runtime.** Node >= 26 (`engines` / `devEngines`), TypeScript 7, Biome, dependency-cruiser
+  (`npm run check:architecture`), and knip (`npm run check:unused`).
+- **Unit & leak tests (`npm test`).** Vitest (`happy-dom`, `--expose-gc`) covers `Slater`,
+  `ElementData`, `TrendSelection`, `SelectedElementModel`, `TrendAnomalies`, `TrendsModel`,
+  `describeSelection`, and `tests/memory-leak.test.ts` (disposal + rebuild listener counts).
+- **Browser, fuzz, and soak.** Playwright runs `tests/browser/review-regressions.spec.ts` and
+  `tests/browser/follow-up-regressions.spec.ts` (`npm run test:browser`), fuzz
+  (`tests/fuzz/fuzz.spec.ts` via `npm run test:fuzz[:quick|:long]`), and headless + browser memory
+  soaks (`tests/soak/headless.soak.ts` and `tests/soak/browser.spec.ts` via `npm run test:soak`).
