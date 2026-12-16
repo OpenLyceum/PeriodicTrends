@@ -136,7 +136,6 @@
     "xAxisPeriod": "A lo largo del periodo →",
     "xAxisGroup": "Bajando por el grupo →",
     "unboundLegend": "○ sin anión estable (en 0)",
-    "legendTitle": "Bajo → alto",
     "explanationTitle": "¿Por qué?",
     "single": "Su electrón más externo tiene n = {{n}} y siente Z<sub>eff</sub> = {{zEff}}: la carga del núcleo Z = {{z}} menos el apantallamiento S = {{s}}.",
     "singleValue": "{{property}}: {{value}}.",
@@ -191,7 +190,6 @@
     "nuclearCharge": "Núcleo: +{{z}}",
     "effectiveCharge": "Sentida: +{{zEff}}",
     "shieldedPercent": "El {{percent}} % de la carga del núcleo está apantallada.",
-    "shellLabel": "n = {{n}}",
     "previous": "◀ Anterior",
     "next": "Siguiente ▶",
     "picker": "Elige un elemento",
@@ -229,7 +227,6 @@
       "propertyRadio": "Propiedad mostrada",
       "showZEff": "Mostrar la carga nuclear efectiva en la gráfica",
       "explainButton": "Explicar el elemento seleccionado en la pantalla Apantallamiento",
-      "zEffSpoken": "carga nuclear efectiva",
       "focusedLanthanide": "{{name}}, {{symbol}}, número atómico {{z}}, periodo {{period}}, lantánido. {{property}}: {{value}}."
     },
     "shielding": {

@@ -136,7 +136,6 @@
     "xAxisPeriod": "Le long de la période →",
     "xAxisGroup": "Vers le bas du groupe →",
     "unboundLegend": "○ pas d'anion stable (placé à 0)",
-    "legendTitle": "Faible → élevé",
     "explanationTitle": "Pourquoi ?",
     "single": "Son électron le plus externe a n = {{n}} et ressent Z<sub>eff</sub> = {{zEff}} : la charge du noyau Z = {{z}} moins l'écrantage S = {{s}}.",
     "singleValue": "{{property}} : {{value}}.",
@@ -191,7 +190,6 @@
     "nuclearCharge": "Noyau : +{{z}}",
     "effectiveCharge": "Ressenti : +{{zEff}}",
     "shieldedPercent": "{{percent}} % de la charge du noyau est écrantée.",
-    "shellLabel": "n = {{n}}",
     "previous": "◀ Précédent",
     "next": "Suivant ▶",
     "picker": "Choisir un élément",
@@ -229,7 +227,6 @@
       "propertyRadio": "Propriété affichée",
       "showZEff": "Afficher la charge nucléaire effective sur le graphique",
       "explainButton": "Expliquer l'élément sélectionné dans l'écran Écrantage",
-      "zEffSpoken": "charge nucléaire effective",
       "focusedLanthanide": "{{name}}, {{symbol}}, numéro atomique {{z}}, période {{period}}, lanthanide. {{property}} : {{value}}."
     },
     "shielding": {

@@ -136,7 +136,6 @@
     "xAxisPeriod": "Across the period →",
     "xAxisGroup": "Down the group →",
     "unboundLegend": "○ no stable anion (plotted at 0)",
-    "legendTitle": "Low → high",
     "explanationTitle": "Why?",
     "single": "Its outermost electron has n = {{n}} and feels Z<sub>eff</sub> = {{zEff}}: the nuclear charge Z = {{z}} minus shielding S = {{s}}.",
     "singleValue": "{{property}}: {{value}}.",
@@ -191,7 +190,6 @@
     "nuclearCharge": "Nucleus: +{{z}}",
     "effectiveCharge": "Felt: +{{zEff}}",
     "shieldedPercent": "{{percent}}% of the nuclear charge is shielded.",
-    "shellLabel": "n = {{n}}",
     "previous": "◀ Previous",
     "next": "Next ▶",
     "picker": "Choose an element",
@@ -229,7 +227,6 @@
       "propertyRadio": "Property shown",
       "showZEff": "Show effective nuclear charge on graph",
       "explainButton": "Explain the selected element on the Shielding screen",
-      "zEffSpoken": "effective nuclear charge",
       "focusedLanthanide": "{{name}}, {{symbol}}, atomic number {{z}}, period {{period}}, lanthanide. {{property}}: {{value}}."
     },
     "shielding": {
