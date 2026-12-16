@@ -321,6 +321,8 @@ export class PeriodicTableNode extends Node {
           : Math.min(Math.floor((point.y - HEADER_SIZE) / CELL_HEIGHT) + 1, LANTHANIDE_ROW - 1);
       return { row, column: Math.floor((point.x - HEADER_SIZE) / CELL_WIDTH) + 1 };
     };
+    // Pointer-only: the table's PeriodicTrendsHotkeyData KeyboardListener below moves a cell
+    // cursor and selects; a RichDragListener would bind the same arrows twice.
     cellLayer.addInputListener(
       new DragListener({
         start: (event) => {
