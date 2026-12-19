@@ -22,11 +22,7 @@ export function valenceZEff(element: ElementData): number {
 }
 
 export type PeriodicPropertyKey =
-  | "atomicRadius"
-  | "ionizationEnergy"
-  | "electronAffinity"
-  | "electronegativity"
-  | "zEff";
+  "atomicRadius" | "ionizationEnergy" | "electronAffinity" | "electronegativity" | "zEff";
 
 export class PeriodicProperty extends EnumerationValue {
   public static readonly ATOMIC_RADIUS = new PeriodicProperty("atomicRadius", false, (e) => e.radius);
