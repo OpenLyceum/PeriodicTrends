@@ -91,7 +91,7 @@ export function formatCharge(value: number): string {
 
 /** Localised element name. */
 export function elementName(element: ElementData): string {
-  return StringManager.getInstance().getElementNames()[element.symbol]?.value ?? element.symbol;
+  return StringManager.getInstance().getElementsStrings()[element.symbol]?.value ?? element.symbol;
 }
 
 /** Localised name of a property, plain text. */

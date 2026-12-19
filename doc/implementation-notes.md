@@ -93,7 +93,7 @@ lives outside `PeriodicTrendsColors.ts`.
 Visible explanations are RichText markup (`Z<sub>eff</sub>`); spoken text goes through
 `toPlainText` or uses separate a11y strings that say "effective nuclear charge". All templates
 use `StringUtils.fillIn` with `{{placeholders}}`. Element names are in the strings files keyed by
-symbol, so they translate; `StringManager.getElementNames()` (`src/i18n/StringManager.ts`) maps
+symbol, so they translate; `StringManager.getElementsStrings()` (`src/i18n/StringManager.ts`) maps
 `Object.entries(stringProperties.elements)` with typed `ReadOnlyProperty<string>` entries.
 `tableDescriptionProperty` derives both tables' accessible labels and the Trends play-area
 summary from their localized pattern and current endpoint element name. It observes extent,
