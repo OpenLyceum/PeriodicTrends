@@ -1,9 +1,19 @@
-# Model
+# Periodic Trends — Model
 
-Periodic Trends holds data for hydrogen to radon (Z = 1–86) and shows hydrogen to krypton by
-default (Z = 1–36, periods 1–4). A preference extends the table through xenon (Z = 1–54) or
-through radon (Z = 1–86, with La–Lu in a detached row). Everything in the model is static data
-plus Slater's rules; nothing evolves in time.
+Educator-facing guide to the element dataset, extended periodic-table layout, Slater's rules and
+trend anomalies. Architecture and UI design choices are in
+[implementation-notes.md](./implementation-notes.md).
+
+## Overview
+
+Periodic Trends holds data for hydrogen to radon (`Z = 1–86`) across two screens — **Trends**
+(heat-mapped periodic table, period/group/sawtooth plots and anomaly explanations for covalent
+radius, first ionization energy, electron affinity and Pauling electronegativity) and **Shielding**
+(shell diagram and step-by-step Slater's rules effective nuclear charge `Z_eff` for any chosen
+electron) — showing hydrogen to krypton by default (`Z = 1–36`, periods 1–4). Preferences →
+Simulation (or `?maxZ=54` / `?maxZ=86`) extends the table through xenon or radon (with `La–Lu` in a
+detached row), and `?electronVolts=true` switches energies between `kJ/mol` and `eV`. Everything in
+the model is static data plus Slater's rules; nothing evolves in time.
 
 ## Data
 
@@ -111,3 +121,26 @@ Anomalies beyond krypton appear only when the table extends that far.
 
 Radii within ±2 pm (e.g. As 119, Se 120, Br 120 pm) are treated as equal: that is within the
 Cordero uncertainty.
+
+## Simplifications and assumptions
+
+- **Empirical Slater shielding constants.** Slater's 1930 grouping (`0.30` / `0.35` / `0.85` /
+  `1.00`) gives a quick orbital-specific screening estimate rather than self-consistent
+  Hartree–Fock or Clementi–Raimondi `Z_eff`, and the sim plots `Z_eff` directly rather than
+  predicting radii or ionization energies from hydrogenic `n*` formulas.
+- **Single-definition radii and electronegativities.** Atomic radii use Cordero single-bond
+  covalent radii throughout (estimated for noble gases and `At`, low-spin for `Mn, Fe, Co`);
+  electronegativity uses Pauling values (`He, Ne, Ar, Rn, Pm, Eu, Tb, Yb` undefined), and elements
+  without a bound gas-phase anion plot at `0` with a hollow `< 0` marker.
+- **Static ground-state atoms (`Z ≤ 86`).** Period 7 (`Z ≥ 87`), ionic radii and oxidation-state
+  variations are outside scope.
+
+## References
+
+- J. C. Slater, "Atomic Shielding Constants," *Physical Review* **36**, 57–64 (1930).
+- Beatriz Cordero et al., "Covalent radii revisited," *Dalton Transactions* 2832–2838 (2008).
+- NIST Atomic Spectra Database — Ground Levels and Ionization Energies (`Z = 1–86`, retrieved
+  2026-10-29), <https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html>.
+- T. Andersen, H. K. Haugen & H. Hotop, "Binding Energies in Atomic Negative Ions: III," *Journal
+  of Physical and Chemical Reference Data* **28**, 1511–1533 (1999), and *CRC Handbook of Chemistry
+  and Physics* (electron affinities and Pauling electronegativities).

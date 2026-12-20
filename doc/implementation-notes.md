@@ -1,10 +1,14 @@
-# Implementation notes
+# Periodic Trends — Implementation Notes
 
-## Layout
+Developer notes on the two-screen layout, shared element synchronization, selection rules and
+rebuild-and-dispose views. Dataset provenance, Slater's rules and trend anomalies are in
+[model.md](./model.md).
+
+## Architecture
 
 Two screens live under `src/trends/` and `src/shielding/`, sharing `src/common/` and
 `src/preferences/` (`PeriodicTrendsPreferencesModel`, `PeriodicTrendsPreferencesNode`,
-`periodicTrendsQueryParameters`).
+`periodicTrendsQueryParameters` — public `?electronVolts` and `?maxZ=36|54|86`).
 
 - **Trends** (`src/trends/`, 1024 × 618 layout bounds): the table across the top left, 36 × 40 px cells with a
   16 px header row / column of group and period numbers. The empty slots of periods 1–3, groups
@@ -21,7 +25,9 @@ Two screens live under `src/trends/` and `src/shielding/`, sharing `src/common/`
   The four-column Slater grid is uniformly scaled to a maximum width of 280 px, keeping its
   headings, swatches and values aligned within that middle column in every locale.
 
-## Shared state
+## Key design decisions
+
+### Shared state and screen hand-off
 
 `SelectedElementModel` is constructed once in `main.ts` and passed to both screen models.
 `TrendsModel.select()` writes the selection's anchor into it; the Shielding screen derives its
@@ -99,14 +105,13 @@ symbol, so they translate; `StringManager.getElementsStrings()` (`src/i18n/Strin
 summary from their localized pattern and current endpoint element name. It observes extent,
 pattern and locale changes; these descriptions live for the whole screen.
 
-## Testing and runtime
+## Testing
 
-- **Runtime.** Node >= 26 (`engines` / `devEngines`), TypeScript 7, Biome, dependency-cruiser
-  (`npm run check:architecture`), and knip (`npm run check:unused`).
-- **Unit & leak tests (`npm test`).** Vitest (`happy-dom`, `--expose-gc`) covers `Slater`,
-  `ElementData`, `TrendSelection`, `SelectedElementModel`, `TrendAnomalies`, `TrendsModel`,
-  `describeSelection`, and `tests/memory-leak.test.ts` (disposal + rebuild listener counts).
-- **Browser, fuzz, and soak.** Playwright runs `tests/browser/review-regressions.spec.ts` and
-  `tests/browser/follow-up-regressions.spec.ts` (`npm run test:browser`), fuzz
-  (`tests/fuzz/fuzz.spec.ts` via `npm run test:fuzz[:quick|:long]`), and headless + browser memory
-  soaks (`tests/soak/headless.soak.ts` and `tests/soak/browser.spec.ts` via `npm run test:soak`).
+- Unit suites (`npm test`): `Slater` (including `Pd 4d` and `d`/`f` worked examples),
+  `ElementData`, `TrendSelection`, `SelectedElementModel`, `TrendAnomalies`, `TrendsModel` and
+  `describeSelection`.
+- Disposal regression (`tests/memory-leak.test.ts`): WeakRef/GC checks plus rebuild listener-count
+  and disposed-`FireListener` assertions on `ShellAtomNode`.
+- Browser regressions (`npm run test:browser`): `tests/browser/review-regressions.spec.ts` and
+  `tests/browser/follow-up-regressions.spec.ts` (extent switching, selection cursors, Explain
+  hand-off and locale updates).
