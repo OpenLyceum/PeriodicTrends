@@ -119,6 +119,10 @@ export class TrendsScreenView extends ScreenView {
       SIDE_CONTENT_WIDTH - 30,
       a11y.showZEffStringProperty,
     );
+    // The overlay would repeat the curve when Z_eff itself is plotted, so the chart leaves it out.
+    model.periodicPropertyProperty.link((property) => {
+      zEffCheckbox.enabled = property !== PeriodicProperty.Z_EFF;
+    });
     const explainButton = pushButton(
       strings.explainButtonStringProperty,
       () => {
@@ -181,7 +185,7 @@ export class TrendsScreenView extends ScreenView {
 
     this.addChild(
       new Node({
-        pdomOrder: [this.table, propertyRadio, zEffCheckbox, explainButton, resetAllButton],
+        pdomOrder: [this.table, propertyRadio, zEffCheckbox, explainButton, explanation, resetAllButton],
       }),
     );
   }

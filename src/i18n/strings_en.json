@@ -140,21 +140,21 @@
     "single": "Its outermost electron has n = {{n}} and feels Z<sub>eff</sub> = {{zEff}}: the nuclear charge Z = {{z}} minus shielding S = {{s}}.",
     "singleValue": "{{property}}: {{value}}.",
     "period": "Across period {{period}}, n stays {{n}} while Slater's estimate of Z<sub>eff</sub> rises from {{zEffFirst}} to {{zEffLast}}. Added electrons join the same outer s/p group and shield only part of each added proton, so the outer electrons are pulled harder.",
-    "group": "Down group {{group}}, n grows from {{nFirst}} to {{nLast}} while Z<sub>eff</sub> changes from {{zEffFirst}} to {{zEffLast}}. Each new shell is farther from the nucleus and is screened by all the shells inside it, so distance wins.",
+    "group": "Down group {{group}}, n grows from {{nFirst}} to {{nLast}} while Z<sub>eff</sub> changes from {{zEffFirst}} to {{zEffLast}}. Each new shell is farther from the nucleus and is screened by the shells inside it, which usually outweighs the change in Z<sub>eff</sub>.",
     "consequence": {
       "period": {
-        "atomicRadius": "Across a period, atoms generally get smaller. Selected values: {{first}} → {{last}}.",
-        "ionizationEnergy": "Across a period, ionization energy generally rises. Selected values: {{first}} → {{last}}.",
-        "electronAffinity": "Across a period, atoms generally release more energy when they gain an electron. Selected values: {{first}} → {{last}}.",
-        "electronegativity": "Across a period, electronegativity generally rises. Selected values: {{first}} → {{last}}.",
+        "atomicRadius": "Across a period, atoms generally get smaller.",
+        "ionizationEnergy": "Across a period, ionization energy generally rises.",
+        "electronAffinity": "Across a period, atoms generally release more energy when they gain an electron.",
+        "electronegativity": "Across a period, electronegativity generally rises.",
         "zEff": "Without electron rearrangement, each added proton and same-group electron raises the Slater estimate by 0.65 (0.70 in 1s); an electron added to shell n − 1 instead gives a rise of 0.15."
       },
       "group": {
-        "atomicRadius": "So atoms get larger: {{first}} → {{last}}.",
-        "ionizationEnergy": "So the outer electron is easier to remove: ionization energy falls, {{first}} → {{last}}.",
-        "electronAffinity": "So an added electron is held less tightly, and electron affinity generally falls: {{first}} → {{last}}.",
-        "electronegativity": "So atoms pull shared electrons less: electronegativity falls, {{first}} → {{last}}.",
-        "zEff": "Z<sub>eff</sub> changes little down a group; what changes is n, the shell the outer electron is in."
+        "atomicRadius": "Down a group, atoms generally get larger.",
+        "ionizationEnergy": "Down a group, the outer electron is generally easier to remove, so ionization energy generally falls.",
+        "electronAffinity": "Down a group, an added electron is generally held less tightly, so electron affinity generally falls.",
+        "electronegativity": "Down a group, atoms generally pull shared electrons less, so electronegativity generally falls.",
+        "zEff": "Down a group, Slater's Z<sub>eff</sub> levels off; what keeps changing is n, the shell the outer electron is in."
       }
     },
     "anomalies": {
@@ -175,7 +175,18 @@
       "lanthanideSeries": "{{from}}–{{to}}: the added electrons go into the deep 4f subshell, which barely affects the outer 6s electrons, so the properties change little; the radius shrinks slowly across the series (the lanthanide contraction)."
     },
     "periodConfigurations": "Across period {{period}}, Slater's estimate of Z<sub>eff</sub> changes from {{zEffFirst}} to {{zEffLast}}. The outer electron is in {{firstGroup}} (n = {{nFirst}}) at the start and {{lastGroup}} (n = {{nLast}}) at the end.",
-    "configurationComparison": "These estimates depend on the orbital. Changes in d/f occupation or the target electron can interrupt the simple same-shell trend."
+    "configurationComparison": "These estimates depend on the orbital. Changes in d/f occupation or the target electron can interrupt the simple same-shell trend.",
+    "groupConfigurations": "Down group {{group}}, Slater's estimate of Z<sub>eff</sub> changes from {{zEffFirst}} to {{zEffLast}}. The outer electron is in {{firstGroup}} (n = {{nFirst}}) at the top and {{lastGroup}} (n = {{nLast}}) at the bottom, and n does not grow at every step.",
+    "selectedValues": "Selected values: {{first}} → {{last}}.",
+    "onlyValue": "Only {{element}} has a value: {{value}}.",
+    "noValues": "None of these elements has a value.",
+    "missingValues": "No value is listed for {{elements}}.",
+    "irregular": {
+      "general": "At least one step in this selection goes against the general trend.",
+      "dBlockGroup": "In the d-block, the outer configuration can change from row to row, and inner d and f electrons shield poorly, so a heavier atom can hold its electrons as tightly as a lighter one, or more tightly.",
+      "electronAffinityGroup": "Electron affinity follows the group trend only loosely: repulsion from the electrons already there, and the subshell the added electron enters, can matter more than distance."
+    },
+    "pageOf": "{{page}} / {{count}}"
   },
   "shielding": {
     "target": "Electron to look at",
@@ -200,7 +211,7 @@
       "inner": "deeper: 1.00 each",
       "outer": "farther out: no shielding"
     },
-    "dShieldsNote": "For a 3d electron, every electron in an inner group shields 1.00."
+    "dShieldsNote": "For a {{group}} electron, every electron in an inner group shields 1.00."
   },
   "keyboardHelp": {
     "tableSection": "Periodic table",
@@ -220,14 +231,20 @@
         "interactionHint": "Select an element, or a period or group, in the periodic table and read how the property changes."
       },
       "currentDetailsSingle": "{{name}} is selected. {{property}}: {{value}}. Effective nuclear charge {{zEff}}.",
-      "currentDetailsRun": "{{title}} is selected. {{property}} goes from {{first}} to {{last}}; effective nuclear charge from {{zEffFirst}} to {{zEffLast}}.",
+      "currentDetailsRun": "{{title}} is selected.",
       "table": "Periodic table, hydrogen to {{last}}",
       "tableHelp": "Arrow keys move between elements and Enter selects. Shift plus arrows extends the selection across a period or down a group. P selects the whole period, G the whole group.",
       "focusedElement": "{{name}}, {{symbol}}, atomic number {{z}}, period {{period}}, group {{group}}. {{property}}: {{value}}.",
       "propertyRadio": "Property shown",
       "showZEff": "Show effective nuclear charge on graph",
       "explainButton": "Explain the selected element on the Shielding screen",
-      "focusedLanthanide": "{{name}}, {{symbol}}, atomic number {{z}}, period {{period}}, lanthanide. {{property}}: {{value}}."
+      "focusedLanthanide": "{{name}}, {{symbol}}, atomic number {{z}}, period {{period}}, lanthanide. {{property}}: {{value}}.",
+      "runValues": "{{property}} goes from {{first}} to {{last}}.",
+      "runZEff": "Effective nuclear charge goes from {{first}} to {{last}}.",
+      "oneException": "The explanation notes 1 exception to the trend.",
+      "exceptions": "The explanation notes {{count}} exceptions to the trend.",
+      "previousPage": "Previous part of the explanation",
+      "nextPage": "Next part of the explanation"
     },
     "shielding": {
       "screenSummary": {
@@ -242,7 +259,9 @@
       "targetRadio": "Electron to look at",
       "previous": "Previous element",
       "next": "Next element",
-      "elementChanged": "{{name}}. Outer electron effective nuclear charge {{zEff}}."
+      "elementChanged": "{{name}}. Outer electron effective nuclear charge {{zEff}}.",
+      "breakdownItemOne": "1 {{group}} electron shields {{weight}}.",
+      "targetChanged": "{{group}} electron. Total shielding {{s}}, effective nuclear charge {{zEff}}."
     }
   },
   "preferences": {

@@ -39,8 +39,10 @@ design decisions: [`doc/implementation-notes.md`](doc/implementation-notes.md).
   In particular, Pd → Ag compares 4d (n = 4) with the 5s/5p group (n = 5).
 - **Anomalies are data.** `common/model/TrendAnomalies.ts` lists every place where Z_eff and n
   predict the wrong direction (Be→B, N→O, Al→Ga, …). `tests/common/TrendAnomalies.test.ts` checks
-  the main trends hold everywhere else and that each listed pair is a real reversal, so a typo in
-  either file fails the tests.
+  main-group radius and ionization energy follow the trends everywhere else and that each listed
+  pair is a real reversal, so a typo in either file fails the tests. Reversals without a note (d-block
+  groups, electron affinity down groups) are found from the data by `hasUnlistedReversal`, and the
+  explanation then says in general terms that a step goes against the trend.
 - **Unbound anions are not zero.** Electron affinity of He, Be, N, Ne, Mg, Ar, Mn, Zn, Kr (and
   Cd, Xe, Yb, Hg, Rn) is `UNBOUND`: shown as "< 0 (no stable anion)", coloured and plotted at 0 with a hollow marker.
 - **Energies are stored in eV** (NIST / CRC) and shown in kJ/mol unless the eV preference
@@ -71,7 +73,7 @@ design decisions: [`doc/implementation-notes.md`](doc/implementation-notes.md).
 | `src/trends/view/PeriodicTableNode.ts` | The table: click, drag, period/group headers, keyboard grid |
 | `src/trends/view/TrendChartNode.ts` | bamboo graph, Z_eff overlay, anomaly badges |
 | `src/trends/view/describeSelection.ts` | Explanation text (visible markup and spoken plain text) |
-| `src/trends/view/ExplanationNode.ts` | "Why?" panel |
+| `src/trends/view/ExplanationNode.ts` | "Why?" panel; pages long text instead of shrinking it, and holds all of it in the parallel DOM |
 | `src/trends/view/ElementCardNode.ts` / `HeatLegendNode.ts` | Card and colour key in the empty d-block gap |
 | `src/shielding/view/ShellAtomNode.ts` | Atom by Slater group, electrons tinted by shielding weight |
 | `src/shielding/view/SlaterBreakdownNode.ts` | Slater's rules table and Z_eff = Z − S |
@@ -85,11 +87,13 @@ design decisions: [`doc/implementation-notes.md`](doc/implementation-notes.md).
   where the extension started, P / G select the whole period / group. Keys are documented via
   `PeriodicTrendsHotkeyData`. Period and group header numbers are pointer-only shortcuts; P and G
   are their keyboard path.
+- The table and the element picker have `ariaRole: "application"` and an `aria-label`, so arrow, P
+  and G keys reach them in a screen reader. Focusing the table announces the element under the cursor.
 - Every committed selection is announced (`addAccessibleResponse`) with the property's first and
-  last values and the Z_eff change. Both screen summaries have a **live** current-details
+  last known values, the Z_eff change and the number of exceptions noted in the explanation. Both screen summaries have a **live** current-details
   paragraph; the Shielding one reads Slater's rules group by group.
 - The Shielding element picker selects on each arrow key; changing element announces the outer
-  electron's Z_eff. Shell rings are pointer shortcuts for the "Electron to look at" radio buttons.
+  electron's Z_eff, and changing only the electron announces its S and Z_eff. Shell rings are pointer shortcuts for the "Electron to look at" radio buttons.
   Their mouse/touch hit areas must be annular and separated at neighboring ring midpoints.
 - The table preserves the moving cursor during keyboard commits; external selections, reset and
   extent changes clear old Shift+arrow anchors. The shielding legend follows the electron
@@ -109,6 +113,8 @@ design decisions: [`doc/implementation-notes.md`](doc/implementation-notes.md).
 | `tests/common/TrendAnomalies.test.ts` | Trends hold except listed anomalies; every listed pair is a real reversal; matching and placement |
 | `tests/trends/model/TrendsModel.test.ts` | Shared selection consistency at initialization, reset and extent shrink (Vitest, happy-dom) |
 | `tests/trends/view/describeSelection.test.ts` | Regular s/p explanation, V → Cr reversal, Pd → Ag target change, an interior configuration exception and qualified experimental trends |
+| `tests/shielding/model/ShieldingModel.test.ts` | Target reset on element change, stepping at both ends, reset |
+| `tests/browser/accessible-explanation.spec.ts` | Explanation in the parallel DOM, paging at full text size, focus and electron announcements, d/f note, Z_eff overlay |
 | `tests/browser/review-regressions.spec.ts` | Keyboard extension, pointer/touch rings, Pd shielding, live Preferences layout, Explain/reset, localized extent titles |
 | `tests/browser/follow-up-regressions.spec.ts` | Localized configuration-aware explanations, translated Slater-grid bounds, live accessible extent labels and summary, native Preferences, runtime locale changes, Reset All followed by extended-table keyboard selection |
 | `tests/memory-leak.test.ts`, `tests/helpers/memoryLeak.ts`, `tests/fuzz/fuzz.spec.ts` | Template-owned leak harness and fuzz smoke |

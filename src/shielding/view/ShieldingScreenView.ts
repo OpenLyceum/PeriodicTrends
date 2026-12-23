@@ -4,7 +4,8 @@ import { SHIELDING_SCREEN_VIEW_SETTINGS } from "../../PeriodicTrendsConstants.js
  *
  * Shielding screen layout: the element picker and the atom on the left, Slater's rules worked out
  * and the effective charge in the middle, and on the right the choice of electron and the colour
- * key. Changing element is announced with the outer electron's Z_eff.
+ * key. Changing element is announced with the outer electron's Z_eff, and changing only the
+ * electron with its shielding and Z_eff.
  */
 
 import { DerivedProperty, Multilink } from "scenerystack/axon";
@@ -16,7 +17,7 @@ import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import { AquaRadioButtonGroup } from "scenerystack/sun";
 import { MIN_Z, shortConfigurationText } from "../../common/model/ElementData.js";
 import { valenceZEff } from "../../common/model/PeriodicProperty.js";
-import { groupCounts, groupLabel, SLATER_GROUPS } from "../../common/model/Slater.js";
+import { groupCounts, groupLabel, SLATER_GROUPS, spokenGroup } from "../../common/model/Slater.js";
 import { FLAT_RESET_ALL_BUTTON_OPTIONS } from "../../common/PeriodicTrendsButtonOptions.js";
 import { PeriodicTrendsPanel } from "../../common/PeriodicTrendsPanel.js";
 import { heading, label, pushButton } from "../../common/view/ControlFactory.js";
@@ -176,8 +177,25 @@ export class ShieldingScreenView extends ScreenView {
     });
     this.addChild(resetAllButton);
 
-    // Announce each new element with its outer electron's Z_eff.
+    // Announce each new element with its outer electron's Z_eff. The model resets the target inside
+    // the same element change, before this listener runs, so `announcedElement` tells that reset
+    // apart from the student choosing another electron.
+    let announcedElement = model.elementProperty.value;
+    model.targetGroupProperty.lazyLink((group) => {
+      if (model.elementProperty.value !== announcedElement) {
+        return;
+      }
+      const { s, zEff } = model.shieldingProperty.value;
+      this.addAccessibleResponse(
+        StringUtils.fillIn(a11y.targetChangedStringProperty.value, {
+          group: spokenGroup(group),
+          s: formatCharge(s),
+          zEff: formatCharge(zEff),
+        }),
+      );
+    });
     model.elementProperty.lazyLink((element) => {
+      announcedElement = element;
       this.addAccessibleResponse(
         StringUtils.fillIn(a11y.elementChangedStringProperty.value, {
           name: elementName(element),

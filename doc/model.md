@@ -104,8 +104,8 @@ Anomalies beyond krypton appear only when the table extends that far.
 | Radius | Al→Ga | `dContraction` | Ga no larger than Al |
 | EA | Li→Be, Na→Mg | `unboundAnion` | Full s subshell; added electron would enter p |
 | EA | C→N, Si→P, Ge→As | `halfFilledP` | Half-filled p; added electron must pair |
-| EA | F→Ne, Cl→Ar, Br→Kr | `newShell` | Full shell; added electron would start a new shell |
-| EA | F→Cl, O→S (down a group) | `fluorineCrowded` | The small n = 2 shell crowds an added electron |
+| EA | H→He, F→Ne, Cl→Ar, Br→Kr | `newShell` | Full shell; added electron would start a new shell |
+| EA | F→Cl, O→S, N→P, C→Si, B→Al (down a group) | `fluorineCrowded` | The small n = 2 shell crowds an added electron |
 | EN | Al→Ga, Si→Ge | `dContraction` | As for IE |
 | IE | Cd→In, Hg→Tl | `pBelowS` | As for Zn→Ga |
 | IE, radius, EA, EN | Y–Cd, Hf–Hg | `dBlockFlat` | Electrons go into the inner d and shield the outer s well |
@@ -118,6 +118,16 @@ Anomalies beyond krypton appear only when the table extends that far.
 | EA | Sn→Sb | `halfFilledP` | As for Ge→As |
 | EA | I→Xe, At→Rn | `newShell` | As for Br→Kr |
 | EN | Pb→Bi, Bi→Po | `irregularEN` | Heavy p-block Pauling values are uncertain (Pb's 2.33 is for Pb(IV)) |
+
+Other steps also reverse the trend: electron affinity down group 2, group 15 (P→As→Sb) and most
+d-block groups; ionization energy and electronegativity down many d-block groups; and, across
+periods, Hg→Tl (radius and electronegativity), I→Xe (electronegativity) and Lu→Hf (electron
+affinity). They have no numbered note. `hasUnlistedReversal` finds them from the data, and the
+explanation then says that a step goes against the trend, with a general reason for electron
+affinity and for the d-block.
+
+Elements without a value are never used as the end of a run: the explanation compares the first
+and last elements that have one and names the others (e.g. Li → F, no value for Ne).
 
 Radii within ±2 pm (e.g. As 119, Se 120, Br 120 pm) are treated as equal: that is within the
 Cordero uncertainty.

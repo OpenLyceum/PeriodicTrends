@@ -45,6 +45,11 @@ export function groupLabel(group: SlaterGroupId): string {
   return group.endsWith("sp") ? `(${group[0]}s, ${group[0]}p)` : `(${group})`;
 }
 
+/** Name of a Slater group for speech, e.g. "3s, 3p". */
+export function spokenGroup(group: SlaterGroupId): string {
+  return groupLabel(group).replace(/[()]/g, "");
+}
+
 /** The Slater group a subshell belongs to. */
 function groupOfSubshell(subshell: Subshell): SlaterGroupId {
   if (subshell.l >= 2) {

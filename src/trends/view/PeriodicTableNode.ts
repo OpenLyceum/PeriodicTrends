@@ -12,7 +12,8 @@ import { PERIODIC_TABLE_NODE_SETTINGS } from "../../PeriodicTrendsConstants.js";
  *
  * Keyboard: the table is one focusable grid. Arrows move a cursor (skipping empty slots), Enter or
  * Space selects, Shift+arrows extends a run from where the extension started, and P / G select
- * the cursor's whole period / group. The parallel DOM describes each element as the cursor moves.
+ * the cursor's whole period / group. The parallel DOM describes the element under the cursor on focus
+ * and as the cursor moves.
  */
 
 import { BooleanProperty, Multilink, Property, type TReadOnlyProperty } from "scenerystack/axon";
@@ -108,8 +109,12 @@ export class PeriodicTableNode extends Node {
     const a11y = StringManager.getInstance().getTrendsA11yStrings();
     super({
       tagName: "div",
+      // Arrow (and P / G) keys belong to the grid, so a screen reader must pass them through.
+      ariaRole: "application",
       focusable: true,
       accessibleName: tableDescriptionProperty(model.tableExtentProperty, a11y.tableStringProperty),
+      // A div's default accessible name is a separate paragraph; the focused element needs its own.
+      accessibleNameBehavior: (_node, options, name) => ({ ...options, ariaLabel: name }),
       accessibleHelpText: a11y.tableHelpStringProperty,
     });
     this.model = model;
@@ -135,6 +140,7 @@ export class PeriodicTableNode extends Node {
         CELL_WIDTH / 2 - header.width / 2,
         PERIODIC_TABLE_NODE_SETTINGS.HEADER_Y_DILATION,
       );
+      header.touchArea = header.mouseArea;
       header.addInputListener(
         new FireListener({ fire: () => model.select(groupSelection(model.tableExtentProperty.value, group)) }),
       );
@@ -153,6 +159,7 @@ export class PeriodicTableNode extends Node {
         PERIODIC_TABLE_NODE_SETTINGS.HEADER_X_DILATION,
         CELL_HEIGHT / 2 - header.height / 2,
       );
+      header.touchArea = header.mouseArea;
       header.addInputListener(
         new FireListener({ fire: () => model.select(periodSelection(model.tableExtentProperty.value, period)) }),
       );
@@ -302,6 +309,7 @@ export class PeriodicTableNode extends Node {
     this.addInputListener({
       focus: () => {
         keyboardActiveProperty.value = true;
+        this.addAccessibleResponse(this.describeCursor(electronVoltsProperty.value));
       },
       blur: () => {
         keyboardActiveProperty.value = false;

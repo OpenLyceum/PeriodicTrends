@@ -13,7 +13,7 @@ import { localeProperty } from "scenerystack/joist";
 import { StringUtils } from "scenerystack/phetcommon";
 import { Circle, GridBox, HBox, type Node, RichText, Text, VBox } from "scenerystack/scenery";
 import { PhetFont } from "scenerystack/scenery-phet";
-import { groupLabel, type ShieldingResult } from "../../common/model/Slater.js";
+import { groupLabel, isInnerSubshellGroup, type ShieldingResult } from "../../common/model/Slater.js";
 import { PeriodicTrendsPanel } from "../../common/PeriodicTrendsPanel.js";
 import { formatCharge } from "../../common/view/formatValues.js";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -107,9 +107,9 @@ export class SlaterBreakdownNode extends PeriodicTrendsPanel {
         },
       );
       const children: Node[] = [table, equation];
-      if (result.target === "3d") {
+      if (isInnerSubshellGroup(result.target)) {
         children.push(
-          new RichText(strings.dShieldsNoteStringProperty.value, {
+          new RichText(StringUtils.fillIn(strings.dShieldsNoteStringProperty.value, { group: result.target }), {
             font,
             fill: PeriodicTrendsColors.mutedTextColorProperty,
             lineWrap: contentWidth,

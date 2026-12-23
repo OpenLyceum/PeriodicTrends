@@ -1,19 +1,24 @@
 /**
  * TrendAnomalies.test.ts
  *
- * The main trends hold in the data except where TrendAnomalies says they don't, and every listed
- * reversal really is one. This guards ElementData and the anomaly list against typos.
+ * The main trends hold for main-group radius and ionization energy except where TrendAnomalies says
+ * they don't, every listed reversal really is one, and every other reversal between neighbours in
+ * the table is caught by `hasUnlistedReversal`. This guards ElementData and the anomaly list against typos.
  */
 
 import { describe, expect, it } from "vitest";
 import { ELEMENTS, getElement } from "../../src/common/model/ElementData.js";
 import { PeriodicProperty } from "../../src/common/model/PeriodicProperty.js";
 import { TableExtent } from "../../src/common/model/TableExtent.js";
-import { anomaliesFor, anomalyPosition, TREND_ANOMALIES } from "../../src/common/model/TrendAnomalies.js";
+import {
+  anomaliesFor,
+  anomalyPosition,
+  hasUnlistedReversal,
+  RADIUS_TOLERANCE,
+  reversesTrend,
+  TREND_ANOMALIES,
+} from "../../src/common/model/TrendAnomalies.js";
 import { groupSelection, periodSelection, singleSelection } from "../../src/common/model/TrendSelection.js";
-
-/** Radii that differ by this much or less are within the data's uncertainty (pm). */
-const RADIUS_TOLERANCE = 2;
 
 const value = (property: PeriodicProperty, z: number) => property.getNumericValue(getElement(z));
 
@@ -75,6 +80,41 @@ describe("periodic trends hold except for listed anomalies", () => {
         }
       }
     }
+  });
+});
+
+describe("reversals without a note of their own", () => {
+  const table = TableExtent.RADON;
+  const runs = [
+    ...[1, 2, 3, 4, 5, 6].map((period) => ({ kind: "period" as const, zs: table.elementsInPeriod(period) })),
+    ...Array.from({ length: 18 }, (_, i) => ({ kind: "group" as const, zs: table.elementsInGroup(i + 1) })),
+  ].map(({ kind, zs }) => ({ kind, zs: zs.map((element) => element.z) }));
+
+  it("are detected for every property and every pair of neighbours", () => {
+    for (const property of PeriodicProperty.enumeration.values) {
+      for (const { kind, zs } of runs) {
+        for (const [i, to] of zs.entries()) {
+          const from = zs[i - 1];
+          if (from !== undefined) {
+            const expected = reversesTrend(property, kind, from, to) && !isListed(property, from, to);
+            expect(
+              hasUnlistedReversal({ kind, zs: [from, to], anchorZ: from }, property),
+              `${property.key} ${from}→${to}`,
+            ).toBe(expected);
+          }
+        }
+      }
+    }
+  });
+
+  it("are confined to electron affinity and the d-block down the groups", () => {
+    for (const property of [PeriodicProperty.IONIZATION_ENERGY, PeriodicProperty.ELECTRONEGATIVITY]) {
+      for (const group of [1, 2, 13, 14, 15, 16, 17, 18]) {
+        expect(hasUnlistedReversal(groupSelection(table, group), property), `${property.key} ${group}`).toBe(false);
+      }
+    }
+    expect(hasUnlistedReversal(groupSelection(table, 6), PeriodicProperty.IONIZATION_ENERGY)).toBe(true);
+    expect(hasUnlistedReversal(groupSelection(table, 15), PeriodicProperty.ELECTRON_AFFINITY)).toBe(true);
   });
 });
 

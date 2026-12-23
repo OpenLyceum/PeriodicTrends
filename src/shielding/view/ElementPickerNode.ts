@@ -42,8 +42,12 @@ export class ElementPickerNode extends Node {
     const a11y = StringManager.getInstance().getShieldingA11yStrings();
     super({
       tagName: "div",
+      // Arrow (and P / G) keys belong to the grid, so a screen reader must pass them through.
+      ariaRole: "application",
       focusable: true,
       accessibleName: tableDescriptionProperty(tableExtentProperty, a11y.pickerStringProperty),
+      // A div's default accessible name is a separate paragraph; the focused element needs its own.
+      accessibleNameBehavior: (_node, options, name) => ({ ...options, ariaLabel: name }),
       accessibleHelpText: a11y.pickerHelpStringProperty,
       // Hidden cells beyond the table on show must not keep the picker (and its panel) large.
       excludeInvisibleChildrenFromBounds: true,

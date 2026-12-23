@@ -293,6 +293,14 @@ export const EXPLANATION_NODE_SETTINGS = {
   CONTENT_SPACING: 8,
   /** Notes spacing (px). */
   NOTES_SPACING: 6,
+  /** Line leading of the paragraphs (px). */
+  LEADING: 2,
+  /** Spacing between the pager's buttons and its label (px). */
+  PAGER_SPACING: 6,
+  /** Pager arrow height (px). */
+  PAGER_ARROW_HEIGHT: 9,
+  /** Touch dilation of the pager buttons (px). */
+  PAGER_TOUCH_DILATION: 4,
 } as const;
 
 /** Settings for trends/view/HeatLegendNode.ts. */

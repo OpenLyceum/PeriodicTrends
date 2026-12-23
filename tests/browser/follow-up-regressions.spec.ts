@@ -79,7 +79,7 @@ for (const locale of locales) {
     page,
   }) => {
     await ready(page, 1, locale.locale);
-    const grid = page.getByText(`${locale.table}${locale.names[2]}`, { exact: true });
+    const grid = page.getByRole("application", { name: `${locale.table}${locale.names[2]}`, exact: true });
     for (const firstZ of [23, 46, 3]) {
       await page.evaluate(
         async ({ z, modulePath }) => {
@@ -122,7 +122,7 @@ for (const locale of locales) {
         await setExtent(page, maxZ);
         const name = locale.names[[36, 54, 86].indexOf(maxZ)];
         const label = `${screen === 1 ? locale.table : locale.picker}${name}`;
-        const grid = page.getByText(label, { exact: true });
+        const grid = page.getByRole("application", { name: label, exact: true });
         await expect(grid).toHaveCount(1);
         await grid.focus();
         await expect(grid).toBeFocused();
@@ -177,7 +177,10 @@ test("actual Preferences extent changes update both accessible grids and the Tre
       .press("Space");
     await page.keyboard.press("Escape");
     await expect(
-      page.getByText(`${screen === 1 ? locales[0].table : locales[0].picker}Radon`, { exact: true }),
+      page.getByRole("application", {
+        name: `${screen === 1 ? locales[0].table : locales[0].picker}Radon`,
+        exact: true,
+      }),
     ).toHaveCount(1);
     if (screen === 1) {
       expect(await page.locator("p").allTextContents()).toEqual(
@@ -195,7 +198,10 @@ test("changing language refreshes the accessible endpoint name on both screens",
         (window as unknown as SimulationWindow).phet.joist.localeProperty.value = value;
       }, locale.locale);
       await expect(
-        page.getByText(`${screen === 1 ? locale.table : locale.picker}${locale.names[1]}`, { exact: true }),
+        page.getByRole("application", {
+          name: `${screen === 1 ? locale.table : locale.picker}${locale.names[1]}`,
+          exact: true,
+        }),
       ).toHaveCount(1);
       if (screen === 1) {
         expect(await page.locator("p").allTextContents()).toEqual(
@@ -215,7 +221,7 @@ test("Shielding Reset All preserves the expanded range for native element select
   await page.getByRole("radio", { name: "Through radon (Z = 1–86, with the lanthanides)", exact: true }).press("Space");
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Reset All", exact: true }).press("Enter");
-  const picker = page.getByText("Element picker, hydrogen to Radon", { exact: true });
+  const picker = page.getByRole("application", { name: "Element picker, hydrogen to Radon", exact: true });
   await picker.focus();
   // Reset starts on Cl: down its group through Br and I to At, then right to Rn.
   for (const key of ["ArrowDown", "ArrowDown", "ArrowDown", "ArrowRight"]) {

@@ -73,7 +73,14 @@ nondecreasing Slater Z_eff. Runs containing d/f configurations instead state the
 groups and n values, describe the estimate as changing rather than necessarily rising, and
 explain why configuration/target changes can interrupt the simple trend. Every element in the
 run is checked, so an interior Pd exception is handled even when both endpoints use n = 5.
-Experimental-property consequences state the broad trend separately from the selected values.
+Group runs are checked the same way: "n grows" is said only when n grows at every step, which
+Ni → Pd does not. Experimental-property consequences state the broad trend separately from the
+selected values, for periods and groups alike, and say so in the same paragraph when a step goes
+against the trend without a numbered note.
+
+Explanation text is never scaled down. `ExplanationNode` splits it into pages when it is taller than
+the panel, with previous/next buttons beside the heading. The parallel DOM holds every paragraph
+whatever page is showing.
 
 ## Rebuild-and-dispose views
 
@@ -108,10 +115,11 @@ pattern and locale changes; these descriptions live for the whole screen.
 ## Testing
 
 - Unit suites (`npm test`): `Slater` (including `Pd 4d` and `d`/`f` worked examples),
-  `ElementData`, `TrendSelection`, `SelectedElementModel`, `TrendAnomalies`, `TrendsModel` and
-  `describeSelection`.
+  `ElementData`, `TrendSelection`, `SelectedElementModel`, `TrendAnomalies`, `TrendsModel`,
+  `ShieldingModel` and `describeSelection`.
 - Disposal regression (`tests/memory-leak.test.ts`): WeakRef/GC checks plus rebuild listener-count
   and disposed-`FireListener` assertions on `ShellAtomNode`.
 - Browser regressions (`npm run test:browser`): `tests/browser/review-regressions.spec.ts` and
   `tests/browser/follow-up-regressions.spec.ts` (extent switching, selection cursors, Explain
-  hand-off and locale updates).
+  hand-off and locale updates), and `tests/browser/accessible-explanation.spec.ts` (explanation
+  paragraphs and paging, announcements, d/f shielding note, Z_eff overlay).

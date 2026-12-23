@@ -21,7 +21,7 @@ import { StringUtils } from "scenerystack/phetcommon";
 import { Circle, Node, RichText, Text } from "scenerystack/scenery";
 import { PhetFont } from "scenerystack/scenery-phet";
 import { GROUP_COUNT, getElement, UNBOUND } from "../../common/model/ElementData.js";
-import { type PeriodicProperty, valenceZEff } from "../../common/model/PeriodicProperty.js";
+import { PeriodicProperty, valenceZEff } from "../../common/model/PeriodicProperty.js";
 import type { TableExtent } from "../../common/model/TableExtent.js";
 import { anomalyPosition } from "../../common/model/TrendAnomalies.js";
 import type { TrendSelection } from "../../common/model/TrendSelection.js";
@@ -221,7 +221,8 @@ export class TrendChartNode extends Node {
     nodes.push(yTitle, xTitle, title);
 
     // ── Z_eff overlay ───────────────────────────────────────────────────────────
-    if (showZEff) {
+    // When Z_eff is the plotted property, an overlay on a second axis would draw it twice.
+    if (showZEff && property !== PeriodicProperty.Z_EFF) {
       const zEffPoints = elements.map((element, i) => new Vector2(i, valenceZEff(element)));
       nodes.push(
         new LinePlot(zEffTransform, zEffPoints, {

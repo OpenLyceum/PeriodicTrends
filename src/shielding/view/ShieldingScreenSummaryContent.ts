@@ -10,15 +10,10 @@ import { toFixed } from "scenerystack/dot";
 import { localeProperty } from "scenerystack/joist";
 import { StringUtils } from "scenerystack/phetcommon";
 import { ScreenSummaryContent } from "scenerystack/sim";
-import { groupLabel } from "../../common/model/Slater.js";
+import { spokenGroup } from "../../common/model/Slater.js";
 import { elementName, formatCharge } from "../../common/view/formatValues.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import type { ShieldingModel } from "../model/ShieldingModel.js";
-
-/** "(3s, 3p)" → "3s, 3p" for speech. */
-function spokenGroup(label: string): string {
-  return label.replace(/[()]/g, "");
-}
 
 export class ShieldingScreenSummaryContent extends ScreenSummaryContent {
   public constructor(model: ShieldingModel) {
@@ -31,16 +26,19 @@ export class ShieldingScreenSummaryContent extends ScreenSummaryContent {
         const breakdown = result.contributions
           .filter((contribution) => contribution.count > 0 && contribution.kind !== "outer")
           .map((contribution) =>
-            StringUtils.fillIn(a11y.breakdownItemStringProperty.value, {
-              count: contribution.count,
-              group: spokenGroup(groupLabel(contribution.group)),
-              weight: toFixed(contribution.perElectron, 2),
-            }),
+            StringUtils.fillIn(
+              (contribution.count === 1 ? a11y.breakdownItemOneStringProperty : a11y.breakdownItemStringProperty).value,
+              {
+                count: contribution.count,
+                group: spokenGroup(contribution.group),
+                weight: toFixed(contribution.perElectron, 2),
+              },
+            ),
           )
           .join(" ");
         return StringUtils.fillIn(a11y.currentDetailsStringProperty.value, {
           name: elementName(element),
-          group: spokenGroup(groupLabel(result.target)),
+          group: spokenGroup(result.target),
           breakdown,
           s: formatCharge(result.s),
           z: element.z,

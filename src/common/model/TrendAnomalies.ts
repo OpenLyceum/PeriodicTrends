@@ -6,10 +6,14 @@
  * "range" anomaly covers a run (a d series, or the lanthanides) where the property changes
  * irregularly. Anomalies beyond krypton only show when the table extends that far.
  *
+ * Reversals that are not listed (mostly down the d-block, and electron affinity down groups) are
+ * found from the data by `hasUnlistedReversal`, so the explanation can say so in general terms.
+ *
  * tests/common/TrendAnomalies.test.ts checks that every pair anomaly is a real reversal in
  * ElementData, which guards both lists against typos.
  */
 
+import { getElement } from "./ElementData.js";
 import { PeriodicProperty } from "./PeriodicProperty.js";
 import type { TrendSelection } from "./TrendSelection.js";
 
@@ -43,6 +47,9 @@ const IE = PeriodicProperty.IONIZATION_ENERGY;
 const R = PeriodicProperty.ATOMIC_RADIUS;
 const EA = PeriodicProperty.ELECTRON_AFFINITY;
 const EN = PeriodicProperty.ELECTRONEGATIVITY;
+
+/** Radii that differ by this much or less (pm) are within the data's uncertainty. */
+export const RADIUS_TOLERANCE = 2;
 
 function pair(property: PeriodicProperty, key: AnomalyKey, fromZ: number, toZ: number): TrendAnomaly {
   return { property, key, kind: "pair", fromZ, toZ };
@@ -97,11 +104,15 @@ export const TREND_ANOMALIES: readonly TrendAnomaly[] = [
   pair(EA, "halfFilledP", 6, 7), // C → N
   pair(EA, "halfFilledP", 14, 15), // Si → P
   pair(EA, "halfFilledP", 32, 33), // Ge → As
+  pair(EA, "newShell", 1, 2), // H → He
   pair(EA, "newShell", 9, 10), // F → Ne
   pair(EA, "newShell", 17, 18), // Cl → Ar
   pair(EA, "newShell", 35, 36), // Br → Kr
   pair(EA, "fluorineCrowded", 9, 17), // F → Cl down group 17
   pair(EA, "fluorineCrowded", 8, 16), // O → S down group 16
+  pair(EA, "fluorineCrowded", 7, 15), // N → P down group 15
+  pair(EA, "fluorineCrowded", 6, 14), // C → Si down group 14
+  pair(EA, "fluorineCrowded", 5, 13), // B → Al down group 13
   range(EA, "dBlockFlat", 21, 30),
   pair(EA, "filledS", 19, 20), // K → Ca
   pair(EA, "filledS", 37, 38), // Rb → Sr
@@ -149,6 +160,53 @@ export function anomaliesFor(selection: TrendSelection, property: PeriodicProper
     return zs.filter((z) => z >= anomaly.fromZ && z <= anomaly.toZ).length >= 2;
   });
   return matches.sort((a, b) => a.fromZ - b.fromZ);
+}
+
+/**
+ * True when going from one element to the next in a run changes `property` against its main trend
+ * (radius shrinks across a period and grows down a group; the others do the opposite). Z_eff has
+ * no main trend down a group, so it never counts.
+ */
+export function reversesTrend(
+  property: PeriodicProperty,
+  kind: "period" | "group",
+  fromZ: number,
+  toZ: number,
+): boolean {
+  const from = property.getNumericValue(getElement(fromZ));
+  const to = property.getNumericValue(getElement(toZ));
+  if (from === null || to === null || property === PeriodicProperty.Z_EFF) {
+    return false;
+  }
+  if (property === R) {
+    return kind === "period" ? to - from > RADIUS_TOLERANCE : to < from;
+  }
+  return kind === "period" ? to < from : to > from;
+}
+
+/**
+ * True when some step of a run reverses the trend and none of the selection's anomalies explains
+ * it. Elements without a value are skipped.
+ */
+export function hasUnlistedReversal(selection: TrendSelection, property: PeriodicProperty): boolean {
+  const { kind } = selection;
+  if (kind === "single") {
+    return false;
+  }
+  const anomalies = anomaliesFor(selection, property);
+  const zs = selection.zs.filter((z) => property.getValue(getElement(z)) !== null);
+  return zs.some((toZ, i) => {
+    const fromZ = zs[i - 1];
+    return (
+      fromZ !== undefined &&
+      reversesTrend(property, kind, fromZ, toZ) &&
+      !anomalies.some((anomaly) =>
+        anomaly.kind === "pair"
+          ? anomaly.fromZ === fromZ && anomaly.toZ === toZ
+          : fromZ >= anomaly.fromZ && toZ <= anomaly.toZ,
+      )
+    );
+  });
 }
 
 /**

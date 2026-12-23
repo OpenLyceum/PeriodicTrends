@@ -140,21 +140,21 @@
     "single": "Son électron le plus externe a n = {{n}} et ressent Z<sub>eff</sub> = {{zEff}} : la charge du noyau Z = {{z}} moins l'écrantage S = {{s}}.",
     "singleValue": "{{property}} : {{value}}.",
     "period": "Le long de la période {{period}}, n reste {{n}} tandis que l'estimation de Slater de Z<sub>eff</sub> passe de {{zEffFirst}} à {{zEffLast}}. Les électrons ajoutés rejoignent le même groupe s/p externe et n'écrantent qu'une partie de chaque proton ajouté : les électrons externes sont attirés plus fort.",
-    "group": "En descendant le groupe {{group}}, n passe de {{nFirst}} à {{nLast}} tandis que Z<sub>eff</sub> varie de {{zEffFirst}} à {{zEffLast}}. Chaque nouvelle couche est plus loin du noyau et écrantée par toutes les couches internes : la distance l'emporte.",
+    "group": "En descendant le groupe {{group}}, n passe de {{nFirst}} à {{nLast}} tandis que Z<sub>eff</sub> varie de {{zEffFirst}} à {{zEffLast}}. Chaque nouvelle couche est plus loin du noyau et écrantée par les couches internes, ce qui l'emporte généralement sur la variation de Z<sub>eff</sub>.",
     "consequence": {
       "period": {
-        "atomicRadius": "Le long d'une période, les atomes deviennent généralement plus petits. Valeurs sélectionnées : {{first}} → {{last}}.",
-        "ionizationEnergy": "Le long d'une période, l'énergie d'ionisation augmente généralement. Valeurs sélectionnées : {{first}} → {{last}}.",
-        "electronAffinity": "Le long d'une période, les atomes libèrent généralement plus d'énergie en gagnant un électron. Valeurs sélectionnées : {{first}} → {{last}}.",
-        "electronegativity": "Le long d'une période, l'électronégativité augmente généralement. Valeurs sélectionnées : {{first}} → {{last}}.",
+        "atomicRadius": "Le long d'une période, les atomes deviennent généralement plus petits.",
+        "ionizationEnergy": "Le long d'une période, l'énergie d'ionisation augmente généralement.",
+        "electronAffinity": "Le long d'une période, les atomes libèrent généralement plus d'énergie en gagnant un électron.",
+        "electronegativity": "Le long d'une période, l'électronégativité augmente généralement.",
         "zEff": "Sans réarrangement électronique, chaque proton ajouté avec un électron du même groupe augmente l'estimation de Slater de 0,65 (0,70 en 1s) ; un électron ajouté dans la couche n − 1 donne plutôt une hausse de 0,15."
       },
       "group": {
-        "atomicRadius": "Les atomes grossissent donc : {{first}} → {{last}}.",
-        "ionizationEnergy": "L'électron externe est donc plus facile à arracher : l'énergie d'ionisation diminue, {{first}} → {{last}}.",
-        "electronAffinity": "Un électron ajouté est donc moins retenu, et l'affinité électronique diminue en général : {{first}} → {{last}}.",
-        "electronegativity": "Les atomes attirent donc moins les électrons partagés : l'électronégativité diminue, {{first}} → {{last}}.",
-        "zEff": "Z<sub>eff</sub> varie peu dans un groupe ; ce qui change, c'est n, la couche de l'électron externe."
+        "atomicRadius": "En descendant un groupe, les atomes deviennent généralement plus gros.",
+        "ionizationEnergy": "En descendant un groupe, l'électron externe est généralement plus facile à arracher : l'énergie d'ionisation diminue donc généralement.",
+        "electronAffinity": "En descendant un groupe, un électron ajouté est généralement moins retenu : l'affinité électronique diminue donc généralement.",
+        "electronegativity": "En descendant un groupe, les atomes attirent généralement moins les électrons partagés : l'électronégativité diminue donc généralement.",
+        "zEff": "En descendant un groupe, le Z<sub>eff</sub> de Slater se stabilise ; ce qui continue de changer, c'est n, la couche de l'électron externe."
       }
     },
     "anomalies": {
@@ -175,7 +175,18 @@
       "lanthanideSeries": "{{from}}–{{to}} : les électrons ajoutés vont dans la sous-couche 4f profonde, qui touche à peine les électrons 6s externes ; les propriétés varient donc peu, et le rayon diminue lentement le long de la série (contraction des lanthanides)."
     },
     "periodConfigurations": "Le long de la période {{period}}, l'estimation de Slater de Z<sub>eff</sub> passe de {{zEffFirst}} à {{zEffLast}}. L'électron externe est dans {{firstGroup}} (n = {{nFirst}}) au début et dans {{lastGroup}} (n = {{nLast}}) à la fin.",
-    "configurationComparison": "Ces estimations dépendent de l'orbitale. Un changement d'occupation d/f ou d'électron étudié peut interrompre la tendance simple au sein d'une même couche."
+    "configurationComparison": "Ces estimations dépendent de l'orbitale. Un changement d'occupation d/f ou d'électron étudié peut interrompre la tendance simple au sein d'une même couche.",
+    "groupConfigurations": "En descendant le groupe {{group}}, l'estimation de Slater de Z<sub>eff</sub> passe de {{zEffFirst}} à {{zEffLast}}. L'électron externe est dans {{firstGroup}} (n = {{nFirst}}) en haut et dans {{lastGroup}} (n = {{nLast}}) en bas, et n n'augmente pas à chaque étape.",
+    "selectedValues": "Valeurs sélectionnées : {{first}} → {{last}}.",
+    "onlyValue": "Seul {{element}} a une valeur : {{value}}.",
+    "noValues": "Aucun de ces éléments n'a de valeur.",
+    "missingValues": "Aucune valeur n'est donnée pour {{elements}}.",
+    "irregular": {
+      "general": "Au moins une étape de cette sélection va à l'encontre de la tendance générale.",
+      "dBlockGroup": "Dans le bloc d, la configuration externe peut changer d'une ligne à l'autre, et les électrons d et f internes écrantent mal : un atome plus lourd peut donc retenir ses électrons aussi fortement qu'un plus léger, ou davantage.",
+      "electronAffinityGroup": "L'affinité électronique ne suit qu'approximativement la tendance du groupe : la répulsion des électrons déjà présents et la sous-couche où entre l'électron ajouté peuvent compter plus que la distance."
+    },
+    "pageOf": "{{page}} / {{count}}"
   },
   "shielding": {
     "target": "Électron étudié",
@@ -200,7 +211,7 @@
       "inner": "plus profond : 1,00 chacun",
       "outer": "plus externe : n'écrante pas"
     },
-    "dShieldsNote": "Pour un électron 3d, chaque électron d'un groupe interne écrante 1,00."
+    "dShieldsNote": "Pour un électron {{group}}, chaque électron d'un groupe interne écrante 1,00."
   },
   "keyboardHelp": {
     "tableSection": "Tableau périodique",
@@ -220,14 +231,20 @@
         "interactionHint": "Sélectionnez un élément, une période ou un groupe dans le tableau et lisez comment la propriété varie."
       },
       "currentDetailsSingle": "{{name}} est sélectionné. {{property}} : {{value}}. Charge nucléaire effective {{zEff}}.",
-      "currentDetailsRun": "{{title}} est sélectionné. {{property}} passe de {{first}} à {{last}} ; la charge nucléaire effective de {{zEffFirst}} à {{zEffLast}}.",
+      "currentDetailsRun": "{{title}} est sélectionné.",
       "table": "Tableau périodique, de l'hydrogène au {{last}}",
       "tableHelp": "Les flèches passent d'un élément à l'autre et Entrée sélectionne. Maj et flèches étendent la sélection le long d'une période ou d'un groupe. P sélectionne toute la période, G tout le groupe.",
       "focusedElement": "{{name}}, {{symbol}}, numéro atomique {{z}}, période {{period}}, groupe {{group}}. {{property}} : {{value}}.",
       "propertyRadio": "Propriété affichée",
       "showZEff": "Afficher la charge nucléaire effective sur le graphique",
       "explainButton": "Expliquer l'élément sélectionné dans l'écran Écrantage",
-      "focusedLanthanide": "{{name}}, {{symbol}}, numéro atomique {{z}}, période {{period}}, lanthanide. {{property}} : {{value}}."
+      "focusedLanthanide": "{{name}}, {{symbol}}, numéro atomique {{z}}, période {{period}}, lanthanide. {{property}} : {{value}}.",
+      "runValues": "{{property}} passe de {{first}} à {{last}}.",
+      "runZEff": "La charge nucléaire effective passe de {{first}} à {{last}}.",
+      "oneException": "L'explication signale 1 exception à la tendance.",
+      "exceptions": "L'explication signale {{count}} exceptions à la tendance.",
+      "previousPage": "Partie précédente de l'explication",
+      "nextPage": "Partie suivante de l'explication"
     },
     "shielding": {
       "screenSummary": {
@@ -242,7 +259,9 @@
       "targetRadio": "Électron étudié",
       "previous": "Élément précédent",
       "next": "Élément suivant",
-      "elementChanged": "{{name}}. Charge nucléaire effective de l'électron externe {{zEff}}."
+      "elementChanged": "{{name}}. Charge nucléaire effective de l'électron externe {{zEff}}.",
+      "breakdownItemOne": "1 électron {{group}} écrante {{weight}}.",
+      "targetChanged": "Électron {{group}}. Écrantage total {{s}}, charge nucléaire effective {{zEff}}."
     }
   },
   "preferences": {
