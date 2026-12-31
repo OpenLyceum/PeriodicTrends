@@ -48,7 +48,7 @@ const R = PeriodicProperty.ATOMIC_RADIUS;
 const EA = PeriodicProperty.ELECTRON_AFFINITY;
 const EN = PeriodicProperty.ELECTRONEGATIVITY;
 
-/** Radii that differ by this much or less (pm) are within the data's uncertainty. */
+/** Radii that differ by this much or less (pm) are within the data's uncertainty.  @internal Exported for unit tests; not part of the application API. */
 export const RADIUS_TOLERANCE = 2;
 
 function pair(property: PeriodicProperty, key: AnomalyKey, fromZ: number, toZ: number): TrendAnomaly {
@@ -166,6 +166,7 @@ export function anomaliesFor(selection: TrendSelection, property: PeriodicProper
  * True when going from one element to the next in a run changes `property` against its main trend
  * (radius shrinks across a period and grows down a group; the others do the opposite). Z_eff has
  * no main trend down a group, so it never counts.
+ * @internal Exported for unit tests; not part of the application API.
  */
 export function reversesTrend(
   property: PeriodicProperty,
